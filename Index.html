@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Airline Delay Manager Dashboard</title>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Airline Delay Manager Dashboard</h1>
+      <p class="subtitle">
+        Filter → find hotspots → explain causes → track seasonality → prioritize actions (What-if).
+      </p>
+    </div>
+    <div class="status">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Loading…</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label>Year range</label>
+      <div class="row">
+        <select id="yearMin"></select>
+        <span class="sep">to</span>
+        <select id="yearMax"></select>
+      </div>
+    </div>
+
+    <div class="control">
+      <label>Months</label>
+      <div id="months" class="months"></div>
+      <div class="hint">Click months to toggle. Double-click any month to isolate it.</div>
+    </div>
+
+    <div class="control">
+      <label>Carrier</label>
+      <select id="carrier"></select>
+    </div>
+
+    <div class="control">
+      <label>Airport</label>
+      <select id="airport"></select>
+    </div>
+
+    <div class="control">
+      <label>Metric</label>
+      <select id="metric"></select>
+    </div>
+
+    <div class="control">
+      <label>Heatmap by</label>
+      <select id="heatDim">
+        <option value="airport">Airport</option>
+        <option value="carrier">Carrier</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label>Top-N</label>
+      <input id="topN" type="range" min="10" max="80" step="5" value="30"/>
+      <div class="hint"><span id="topNVal">30</span></div>
+    </div>
+
+    <div class="control">
+      <label>What-if reduction (controllable minutes)</label>
+      <input id="whatIf" type="range" min="0" max="30" step="1" value="10"/>
+      <div class="hint"><span id="whatIfVal">10</span>%</div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpiCards"></section>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1) Hotspot prioritization (Leaderboard)</h2>
+        <p class="explain"><b>Why it helps:</b> ranks where impact is highest (rate vs minutes vs counts) so managers can allocate resources.</p>
+      </div>
+      <div id="leaderboard" class="viz"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2) Seasonal hotspot patterns (Heatmap)</h2>
+        <p class="explain"><b>Why it helps:</b> reveals recurring bad months and seasonal peaks by airport/carrier.</p>
+      </div>
+      <div id="heatmap" class="viz"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3) Pareto concentration</h2>
+        <p class="explain"><b>Why it helps:</b> identifies the “vital few” airports/carriers explaining most delay minutes (80/20).</p>
+      </div>
+      <div id="pareto" class="viz"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>4) Driver explanation (Root causes)</h2>
+        <p class="explain"><b>Why it helps:</b> decomposes delay minutes by cause so you pick the correct operational lever.</p>
+      </div>
+      <div id="causes" class="viz"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>5) Trends vs baseline band</h2>
+        <p class="explain"><b>Why it helps:</b> compares performance to typical seasonal baseline to detect deterioration early.</p>
+      </div>
+      <div id="trend" class="viz"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>6) Action planner (What-if)</h2>
+        <p class="explain"><b>Why it helps:</b> ranks where reducing controllable minutes yields biggest expected savings.</p>
+      </div>
+      <div id="actions" class="viz"></div>
+      <div class="table-wrap">
+        <table id="actionTable">
+          <thead>
+            <tr>
+              <th>Entity</th><th>Flights</th><th>Controllable min</th><th>External min</th><th>Total delay min</th><th>Saved @ what-if</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" style="opacity:0;"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
